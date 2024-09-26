@@ -1,8 +1,8 @@
 import React from 'react';
-import { Header } from './../header/Header';
-import { Routers } from '../../router/Routers';
-import { Footer } from '../footer/Footer';
-import { useLocation } from 'react-router-dom';
+import {Header} from '../header/Header';
+import {Routers} from '../../router/Routers';
+import {Footer} from '../footer/Footer';
+import {useLocation} from 'react-router-dom';
 
 export const Layout = () => {
   // Get the current location
