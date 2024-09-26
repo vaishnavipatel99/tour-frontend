@@ -1,9 +1,9 @@
 import React from 'react';
 import Sidebar from './Sidebar';
 import Header from './Header';
-import TourManagement from './TourManagement.jsx';
+import TourManagement from './TourManagement.js';
 import UserManagement from './UserManagement';
-import BookingManagement from './BookingManagement.jsx';
+import BookingManagement from './BookingManagement.js';
 import { Route, Routes } from 'react-router-dom';
 import '../../styles/admindahboard.css';
 

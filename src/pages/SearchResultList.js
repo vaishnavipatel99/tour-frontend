@@ -1,10 +1,10 @@
 import React,{useState} from 'react'
-import CommonSection from './../shared/CommonSection'
+import CommonSection from '../shared/CommonSection'
 import { Col, Container, Row } from 'reactstrap';
 
 import { useLocation } from 'react-router-dom';
 import TourCard from '../shared/TourCard';
-import NewsLetter from './../shared/NewsLetter'
+import NewsLetter from '../shared/NewsLetter'
 
 export const SearchResultList = () => {
 

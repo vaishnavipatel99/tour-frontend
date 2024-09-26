@@ -5,8 +5,8 @@ import '../styles/login.css'
 import registerImg from '../assets/images/register.png'
 import userIcon from '../assets/images/user.png'
 import Swal from 'sweetalert2'; // Import SweetAlert2
-import { AuthContext } from './../context/AuthContext'
-import { BASE_URL } from './../utils/config'
+import { AuthContext } from '../context/AuthContext'
+import { BASE_URL } from '../utils/config'
 
 const Register = () => {
 
