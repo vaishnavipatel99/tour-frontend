@@ -1,19 +1,20 @@
-import React from 'react'
-import './common-section.css'
+import React from 'react';
+import './commonsection.css'
 import {Container,Row,Col} from 'reactstrap'
 
-const CommonSection = ({title}) => {
+const CommonSection = ({ title }) => {
   return (
-  <section className='common_section'>
+
+    <section className="common__section">
     <Container>
         <Row>
-            <Col lg="12">
-                <h1>{title}</h1>
+            <Col lg='12'>
+            <h1>{title}</h1>
             </Col>
         </Row>
     </Container>
-  </section>
-  )
-}
+</section>
+  );
+};
 
-export default CommonSection
+export default CommonSection;

@@ -1,11 +1,9 @@
 import React from 'react'
 
-const subtitle = ({subtitle}) => {
+const Subtitle = ({subtitle}) => {
   return (
-    <div>
-      <h3 className='section_subtitle'>{subtitle}</h3>
-    </div>
+    <h3 className='section__subtitle'>{subtitle}</h3>
   )
 }
 
-export default subtitle
+export default Subtitle

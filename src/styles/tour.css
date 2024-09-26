@@ -8,11 +8,12 @@
     justify-content: center;
     border: 1px solid var(--secondary-color);
     color: var(--heading-color);
-    font-size: 1.1rem;
     cursor: pointer;
+    font-size: 1.1rem;
     font-weight: 700;
 }
-.active_page{
+
+.active__page{
     background: var(--secondary-color);
-    color:#fff !important;
+    color: #fff !important;
 }

@@ -1,0 +1,30 @@
+.admin-dashboard {
+    display: flex;
+  }
+  
+  .sidebar {
+    width: 200px;
+    background-color: #221d1d;
+    padding: 20px;
+    height: 100vh;
+  }
+  
+  .main-content {
+    flex-grow: 1;
+    padding: 20px;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
+  
+  .tour-management, .user-management {
+    margin-top: 20px;
+  }
+  
+  ul li a{
+    text-decoration: none;
+    color: #fff;
+  }

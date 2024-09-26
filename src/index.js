@@ -14,8 +14,8 @@ root.render(
   <React.StrictMode>
     <AuthContextProvider>
     <BrowserRouter>
-    <App />
-    </BrowserRouter> 
+      <App />
+    </BrowserRouter>
     </AuthContextProvider>
   </React.StrictMode>
-)
+);

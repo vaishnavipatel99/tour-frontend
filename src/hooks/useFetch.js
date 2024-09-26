@@ -1,37 +1,41 @@
 import {useState,useEffect} from 'react'
 
-const useFetch =(url)=>{
-    const [data,setData] = useState([])
-    const [error,setError] = useState(null)
-    const [loading,setLoading] = useState(false)
+const useFetch = (url)=>{
+
+    const[data,setData] = useState([])
+    const[error,setError] = useState(null)
+    const[loading,setLoading] = useState(false)
 
     useEffect(()=>{
-
         const fetchData = async()=>{
-            setLoading(true)
+            setLoading(true);
+            console.log('Fetching URL:', url); // Log the URL
+
             try {
                 const res = await fetch(url);
 
                 if(!res.ok){
                     setError('failed to fetch');
-
                 }
-                const result = await res.json();
 
+                const result = await res.json()
                 setData(result.data);
                 setLoading(false);
+
             } catch (err) {
-                setError(err.message);
+                setError(err.message);  
                 setLoading(false);
             }
         };
         fetchData();
-    },[url]);
-    return {
+    },[url])
+
+    return{
         data,
         error,
-        loading,
-    };
-};
+        loading
+    }
+}
 
-export default useFetch  
+export default useFetch
+
