@@ -101,32 +101,24 @@ export const Footer = () => {
               <ListGroupItem className='p5-0 border-0 d-flex align-items-center gap-3'>
                 <h6 className='mb-0 d-flex align-items-center gap-2'>
                   <span><i class="ri-map-pin-line"></i></span>
-                  Address:
+                  Address:<p className='mb-0'> Haryana, India</p>
                 </h6>
-
-                <p className='mb-0'>Tech Park sec-01,
-                  DLF Cyber City Gurgaon,
-                  Haryana – 122018, India</p>
               </ListGroupItem>
             </ListGroup>
             <ListGroup className='footer__quick-links'>
               <ListGroupItem className='p5-0 border-0 d-flex align-items-center gap-3'>
                 <h6 className='mb-0 d-flex align-items-center gap-2'>
                   <span><i class="ri-mail-line"></i></span>
-                  Email:
+                  Email:<p className='mb-0'>tourworld@gmail.com</p>
                 </h6>
-
-                <p className='mb-0'>tourworld@gmail.com</p>
               </ListGroupItem>
             </ListGroup>
             <ListGroup className='footer__quick-links'>
               <ListGroupItem className='p5-0 border-0 d-flex align-items-center gap-3'>
                 <h6 className='mb-0 d-flex align-items-center gap-2'>
                   <span><i class="ri-phone-fill"></i></span>
-                  Phone:
+                  Phone:<p className='mb-0'>+0123456789</p> 
                 </h6>
-
-                <p className='mb-0'>+0123456789</p>
               </ListGroupItem>
             </ListGroup>
           </Col>

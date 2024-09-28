@@ -55,13 +55,12 @@
     align-items: center;
     padding: 10px;
   }
-  
+      
   li:last-child {
     border-bottom: none;
   }
   
-  span {
-    font-size: 18px;
+  span {    
     color: #555;
   }
   

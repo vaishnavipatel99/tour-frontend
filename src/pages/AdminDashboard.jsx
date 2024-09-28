@@ -6,7 +6,7 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     const fetchTours = async () => {
-      const { data } = await axios.get('https://tour-backend-z55f.onrender.com/api/v1/tours', {
+      const { data } = await axios.get('http://localhost:4000/api/v1/tours', {
         headers: { Authorization: localStorage.getItem('adminToken') },
       });
       setTours(data);

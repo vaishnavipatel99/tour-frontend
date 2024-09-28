@@ -56,7 +56,7 @@ import aboutImg from '../assets/images/pexels-david-bartus-586687.jpg'
 import galleryImg from '../assets/images/gallery-04.jpg'
 import tourImg from '../assets/images/tour-img04.jpg'
 import aboutVideo from '../assets/images/hero-video.mp4'
-import welcomeTour from '../assets/images/Welcome_to_TourWorld.png'
+//import welcomeTour from '../assets/images/Welcome_to_TourWorld.png'
 import NewsLetter from '../shared/NewsLetter';
 import SearchBar from '../shared/SearchBar';
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import './search-bar.css';
 import { Col, Form, FormGroup } from 'reactstrap';
-import { BASE_URL } from '../utils/config';
+import { BASE_URL } from './../utils/config';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import Aos from 'aos'
