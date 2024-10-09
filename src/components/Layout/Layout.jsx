@@ -1,6 +1,6 @@
 // Layout.jsx
 import React from 'react';
-import { Header } from './../header/Header';
+import { Header } from '../header/header';
 import { Routers } from '../../router/Routers';
 import { Footer } from './../footer/Footer';
 import { useLocation } from 'react-router-dom';
