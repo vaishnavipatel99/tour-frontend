@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { BASE_URL } from '../../utils/config';
-import '../../styles/tourmanagement.css';
-import Sidebar from './Sidebar';
-import AdminDashboard from './AdminDashboard';
+import Sidebar from './Sidebar'; // Assuming you're still using Sidebar
+import 'bootstrap/dist/css/bootstrap.min.css';
+import Swal from 'sweetalert2'; // Assuming you're using SweetAlert for alerts
+import Header from './Header';
+import { FaEdit } from 'react-icons/fa';
+import { RiDeleteBin6Fill } from "react-icons/ri";
+
 
 const TourManagement = () => {
   const [tours, setTours] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [newTour, setNewTour] = useState({
     title: '',
@@ -17,15 +20,13 @@ const TourManagement = () => {
     address: '',
     distance: 0,
     maxGroupSize: 0,
-    desc: '',
     featured: false,
     photo: '',
   });
-  const [editTour, setEditTour] = useState(null);
+  const [isFormVisible, setIsFormVisible] = useState(false);
+  const [editTourId, setEditTourId] = useState(null);
 
-  // Fetch tours function
   const fetchTours = async () => {
-    console.log('Fetching tours...');
     try {
       const token = localStorage.getItem('auth_token');
       const response = await axios.get(`${BASE_URL}/admin/tour`, {
@@ -33,13 +34,9 @@ const TourManagement = () => {
           Authorization: `Bearer ${token}`,
         },
       });
-      console.log(response.data);
       setTours(response.data.data);
-    } catch (error) {
-      console.error('Error fetching tours:', error);
-      setError('Failed to fetch tours');
-    } finally {
-      setLoading(false);
+    } catch (err) {
+      setError('Failed to fetch tours: ' + err.message);
     }
   };
 
@@ -47,49 +44,38 @@ const TourManagement = () => {
     fetchTours();
   }, []);
 
-  // Handle form input change
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setNewTour((prevTour) => ({ ...prevTour, [name]: value }));
   };
 
-  const handleFileChange = (e) => {
-    setNewTour((prevTour) => ({ ...prevTour, photo: e.target.files[0] }));
-  };
-
-// insert tour
-  const handleAddTour = async (e) => {
+  const handleAddOrUpdateTour = async (e) => {
     e.preventDefault();
-  
     const token = localStorage.getItem('auth_token');
-    if (!token) {
-      console.error('No token found in localStorage');
-      setError('Unauthorized access. Please log in again.');
-      return;
-    }
-  
     const newTourData = {
-      title: newTour.title,
-      city: newTour.city,
-      address: newTour.address,
-      distance: newTour.distance,
-      price: newTour.price,
-      maxGroupSize: newTour.maxGroupSize,
-      desc: newTour.description, 
+      ...newTour,
+      desc: newTour.description,
       reviews: [],
-      photo: newTour.photo,
-      featured: newTour.featured,
     };
-    const config = {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    };
+
     try {
-      const response = await axios.post(`${BASE_URL}/admin/tour`, newTourData, config);
-      console.log('Tour added:', response.data);
-      setTours([...tours, response.data.data]); // Update state with new tour
-      // Reset form after success
+      if (editTourId) {
+        await axios.put(`${BASE_URL}/admin/tour/${editTourId}`, newTourData, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        setTours(tours.map((tour) => (tour._id === editTourId ? { ...tour, ...newTour } : tour)));
+        Swal.fire('Success', 'Tour updated successfully', 'success');
+      } else {
+        const response = await axios.post(`${BASE_URL}/admin/tour`, newTourData, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        setTours([...tours, response.data.data]);
+        Swal.fire('Success', 'Tour added successfully', 'success');
+      }
       setNewTour({
         title: '',
         description: '',
@@ -101,135 +87,200 @@ const TourManagement = () => {
         photo: '',
         featured: false,
       });
-    } catch (error) {
-      console.error('Error adding tour:', error.response ? error.response.data : error.message);
-      setError('Failed to add tour');
+      setIsFormVisible(false);
+      setEditTourId(null);
+    } catch (err) {
+      setError('Failed to save tour: ' + err.message);
+      Swal.fire('Error', 'Failed to save tour', 'error');
     }
   };
-  
-//update tour
-  const handleEditTour = async (e) => {
-    e.preventDefault();
 
-    const token = localStorage.getItem('auth_token');
-    if (!token) {
-      console.error('No token found in localStorage');
-      setError('Unauthorized access. Please log in again.');
-      return;
-    }
-    const config = {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    };
-    try {
-      const response = await axios.put(`${BASE_URL}/admin/tour/${editTour._id}`, editTour, config);
-      const updatedTour = response.data.data;
-      console.log('Updated tour:', updatedTour);
-
-      // Update the tours state
-      setTours((prevTours) =>
-        prevTours.map((tour) => (tour._id === updatedTour._id ? updatedTour : tour))
-      );
-
-      // Fetch the updated list of tours to ensure UI reflects changes
-      await fetchTours();
-
-      setEditTour(null); // Reset edit mode
-    } catch (error) {
-      console.error('Error updating tour:', error.response ? error.response.data : error.message);
-      setError('Failed to update tour');
-    }
-
-    console.log('Editing tour:', editTour);
+  const handleEdit = (tour) => {
+    setNewTour({
+      title: tour.title,
+      description: tour.desc,
+      price: tour.price,
+      city: tour.city,
+      address: tour.address,
+      distance: tour.distance,
+      maxGroupSize: tour.maxGroupSize,
+      photo: tour.photo,
+      featured: tour.featured,
+    });
+    setEditTourId(tour._id);
+    setIsFormVisible(true);
   };
 
-  // Delete a tour
   const handleDelete = async (tourId) => {
     const token = localStorage.getItem('auth_token');
-    if (!token) {
-      console.error('No token found in localStorage');
-      setError('Unauthorized access. Please log in again.');
-      return;
-    }
-    const config = {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    };
-    try {
-      await axios.delete(`${BASE_URL}/admin/tour/${tourId}`, config);
-      setTours(tours.filter((tour) => tour._id !== tourId));
-    } catch (error) {
-      console.error('Error deleting tour:', error);
-      setError('Failed to delete tour');
-    }
+
+    // SweetAlert2 confirmation prompt
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await axios.delete(`${BASE_URL}/admin/tour/${tourId}`, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+          setTours(tours.filter((tour) => tour._id !== tourId));
+          Swal.fire('Deleted!', 'Tour has been deleted.', 'success');
+        } catch (err) {
+          setError('Failed to delete tour: ' + err.message);
+          Swal.fire('Error', 'Failed to delete tour', 'error');
+        }
+      }
+    });
   };
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
+  return (
+    <>
+      <Header />
+      <div className="container-fluid">
+        <div className="row">
+          <div className="col-md-2">
+            <Sidebar />
+          </div>
 
-  if (error) {
-    return <div>{error}</div>;
-  }
+          <div className="col-md-10">
+            <div className="py-4">
+              <h3 className="text-center mb-4">Manage Tours</h3>
+              {error && <div className="alert alert-danger">{error}</div>}
 
-  return (<>
-      {/* <Sidebar/> */}
-      <AdminDashboard/>
-    <div className="tour-management">
-      <h3>Manage Tours</h3>
-      <form onSubmit={handleAddTour} className='tourForm'>
-        <h4>Add New Tour</h4>
-        <input type="text" name="title" value={newTour.title} onChange={handleInputChange} placeholder="Tour Title" required />
-        <input type="text" name="city" value={newTour.city} onChange={handleInputChange} placeholder="City" required />
-        <input type="text" name="address" value={newTour.address} onChange={handleInputChange} placeholder="Address" required />
-        <input type="number" name="distance" value={newTour.distance} onChange={handleInputChange} placeholder="Distance" required />
-        <input type="number" name="price" value={newTour.price} onChange={handleInputChange} placeholder="Price" required />
-        <input type="number" name="maxGroupSize" value={newTour.maxGroupSize} onChange={handleInputChange} placeholder="Max Group Size" required />
-        <textarea name="description" value={newTour.description} onChange={handleInputChange} placeholder="Tour Description" required />
-        <input type="text" name="photo" value={newTour.photo} onChange={handleInputChange} placeholder="Tour photo" />
-        {/* <input type="file" name="photo" onChange={(e) => setNewTour({ ...newTour, photo: e.target.files[0] })} /> */}
-        <label>
-          Featured:
-          <input type="checkbox" name="featured" checked={newTour.featured} onChange={(e) => setNewTour({ ...newTour, featured: e.target.checked })} />
-        </label>
-        <button type="submit">Add Tour</button>
-      </form>
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <button className="btn btn-info ms-auto" onClick={() => setIsFormVisible(!isFormVisible)}>
+                   {isFormVisible ? 'Cancel' : 'New Tour'}
+                </button>
+              </div>
 
-      {editTour && (
-        <form onSubmit={handleEditTour} className='tourForm'>
-          <h4>Edit Tour</h4>
-          <input type="text" name="title" value={editTour.title} onChange={(e) => setEditTour({ ...editTour, title: e.target.value })} placeholder="Tour Title" required />
-          <input type="text" name="city" value={editTour.city} onChange={(e) => setEditTour({ ...editTour, city: e.target.value })} placeholder="City" required />
-          <input type="text" name="address" value={editTour.address} onChange={(e) => setEditTour({ ...editTour, address: e.target.value })} placeholder="Address" required />
-          <input type="number" name="distance" value={editTour.distance} onChange={(e) => setEditTour({ ...editTour, distance: e.target.value })} placeholder="Distance" required />
-          <input type="number" name="price" value={editTour.price} onChange={(e) => setEditTour({ ...editTour, price: e.target.value })} placeholder="Price" required />
-          <input type="number" name="maxGroupSize" value={editTour.maxGroupSize} onChange={(e) => setEditTour({ ...editTour, maxGroupSize: e.target.value })} placeholder="Max Group Size" required />
-          <textarea name="description" value={editTour.description} onChange={(e) => setEditTour({ ...editTour, description: e.target.value })} placeholder="Tour Description" required />
-          <textarea name="photo" value={editTour.photo} onChange={(e) => setEditTour({ ...editTour, photo: e.target.value })} placeholder="Tour photo" required />
-          {/* <input type="file" name="photo" onChange={handleFileChange} /> */}
-          <label>
-            Featured:
-            <input type="checkbox" name="featured" checked={editTour.featured} onChange={(e) => setEditTour({ ...editTour, featured: e.target.checked })} />
-          </label>
-          <button type="submit">Update Tour</button>
-        </form>
-      )}
+              {isFormVisible && (
+                <form onSubmit={handleAddOrUpdateTour} className="mb-4">
+                  <h4>{editTourId ? 'Edit Tour' : 'Add New Tour'}</h4>
+                  <input
+                    type="text"
+                    className="form-control"
+                    name="title"
+                    value={newTour.title}
+                    onChange={handleInputChange}
+                    placeholder="Tour Title"
+                    required
+                  />
+                  <input
+                    type="text"
+                    className="form-control mt-2"
+                    name="city"
+                    value={newTour.city}
+                    onChange={handleInputChange}
+                    placeholder="City"
+                    required
+                  />
+                  <input
+                    type="text"
+                    className="form-control mt-2"
+                    name="address"
+                    value={newTour.address}
+                    onChange={handleInputChange}
+                    placeholder="Address"
+                    required
+                  />
+                  <input
+                    type="number"
+                    className="form-control mt-2"
+                    name="distance"
+                    value={newTour.distance}
+                    onChange={handleInputChange}
+                    placeholder="Distance"
+                    required
+                  />
+                  <input
+                    type="number"
+                    className="form-control mt-2"
+                    name="price"
+                    value={newTour.price}
+                    onChange={handleInputChange}
+                    placeholder="Price"
+                    required
+                  />
+                  <input
+                    type="number"
+                    className="form-control mt-2"
+                    name="maxGroupSize"
+                    value={newTour.maxGroupSize}
+                    onChange={handleInputChange}
+                    placeholder="Max Group Size"
+                    required
+                  />
+                  <textarea
+                    className="form-control mt-2"
+                    name="description"
+                    value={newTour.description}
+                    onChange={handleInputChange}
+                    placeholder="Tour Description"
+                    required
+                  />
+                  <input
+                    type="text"
+                    className="form-control mt-2"
+                    name="photo"
+                    value={newTour.photo}
+                    onChange={handleInputChange}
+                    placeholder="Tour Photo URL"
+                  />
+                  <label className="mt-2">
+                    Featured:
+                    <input
+                      type="checkbox"
+                      name="featured"
+                      checked={newTour.featured}
+                      onChange={(e) => setNewTour({ ...newTour, featured: e.target.checked })}
+                    />
+                  </label>
+                  <button type="submit" className="btn btn-success mt-3">
+                    {editTourId ? 'Update Tour' : 'Add Tour'}
+                  </button>
+                </form>
+              )}
 
-      <h4>Existing Tours</h4>
-      <ul>
-        {tours.map((tour) => (
-          <li key={tour._id}>
-            <h5>{tour.title}</h5>
-            <button onClick={() => setEditTour(tour)}>Edit</button>
-            <button onClick={() => handleDelete(tour._id)}>Delete</button>
-          </li>
-        ))}
-      </ul>
-    </div>
+              <div className="table-responsive">
+                <table className="table table-striped table-hover table-bordered">
+                  <thead className="thead-dark">
+                    <tr>
+                      <th>Tour Title</th>
+                      <th>City</th>
+                      <th>Photo</th>
+                      <th>Price</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tours.map((tour) => (
+                      <tr key={tour._id}>
+                        <td>{tour.title}</td>
+                        <td>{tour.city}</td>
+                        <td><img src={tour.photo} alt={tour.title} width="100" /></td>
+                        <td>${tour.price}</td>
+                        <td>
+                          <button className="btn btn-outline-success btn-md-3 py-2 ms-auto" onClick={() => handleEdit(tour)}><FaEdit /> Edit</button>&nbsp;&nbsp;&nbsp;
+                          <button className="btn btn-outline-danger btn-md-3 py-2 ms-auto" onClick={() => handleDelete(tour._id)}><RiDeleteBin6Fill /> Delete</button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </>
-
   );
 };
 

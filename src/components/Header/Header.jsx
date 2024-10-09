@@ -47,25 +47,6 @@ export const Header = () => {
     return window.removeEventListener('scroll',stickyHeaderFunc);
   });
 
-
-
-  // useEffect(() => {
-  //   const stickyHeaderFunc = () => {
-  //     if (document.body.scrollTop > 80 || document.documentElement.scrollTop > 80) {
-  //       headerRef.current.classList.add('sticky__header');
-  //     } else {
-  //       headerRef.current.classList.remove('sticky__header');
-  //     }
-  //   };
-    
-  //   // Attach the scroll event listener
-  //   window.addEventListener('scroll', stickyHeaderFunc);
-  
-  //   // Cleanup function to remove event listener when component unmounts
-  //   return () => {
-  //     window.removeEventListener('scroll', stickyHeaderFunc);
-  //   };
-  // }, []); // Empty dependency array ensures this runs once on mount/unmount
   
   const toggleMenu = () => menuRef.current.classList.toggle('show__menu')
 
@@ -76,7 +57,9 @@ export const Header = () => {
           <div className="nav_wrapper d-flex align-items-center justify-content-between">
             {/*-------------logo-------------*/}
             <div className="logo">
+              <a href='/'>
               <img src={logo} alt="" />
+              </a>
             </div>
             {/*-------------logo end-------------*/}
             {/*-------------menu start-------------*/}

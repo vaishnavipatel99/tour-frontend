@@ -1,11 +1,10 @@
 import React, { useState, useContext } from 'react';
 import {Container,Row,Col,FormGroup,Button,Form} from 'reactstrap'
 import {jwtDecode} from 'jwt-decode';
+import axios from 'axios';
 import '../styles/login.css'
-
 import loginImg from '../assets/images/login.png'
 import userIcon from '../assets/images/user.png'
-
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext'; // Import the AuthContext
 import { BASE_URL } from '../utils/config';
@@ -16,20 +15,15 @@ const AdminLogin = () => {
     email:undefined,
     password:undefined
   });
-
   const { dispatch } = useContext(AuthContext); // Use the AuthContext
   const navigate = useNavigate();
-
   const handleChange = e=>{
     setCredentials(prev=>({...prev, [e.target.id]:e.target.value.trim()}))
 };
-
 const handleClick = async e =>{
   e.preventDefault();
 console.log(credentials);
-
   dispatch({type:'ADMIN_LOGIN_START'})
-
   try {
     const res = await fetch(`${BASE_URL}/admin/login`,{
       method:'post',
@@ -39,10 +33,8 @@ console.log(credentials);
       // credentials:'include',
       body:JSON.stringify(credentials),
     });
-
     const result = await res.json();
     console.log(result);
-    
   if (!res.ok) {
     alert(result.message || "Login failed");
     dispatch({type: 'ADMIN_LOGIN_FAILURE', payload: result.message})
@@ -63,7 +55,6 @@ console.log(credentials);
   dispatch({ type: 'ADMIN_LOGIN_FAILURE', payload: err.message });
 }
 }
-
 return <section>
 <Container>
   <Row>

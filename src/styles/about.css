@@ -1,135 +1,48 @@
-.about-video-box video {
-  width: 550px;
-  height: 300px;
-  border-radius: 20px;
-  border: 1px solid var(--secondary-color);
-  object-fit: cover;
-  margin-left: 0;
-  margin-top: 60px;
-} 
-
-/* .hero-img-box {
+.about__card {
   position: relative;
-  overflow: hidden;
-} */
+  overflow: hidden; 
+  transition: transform 0.5s;
+  border-radius: 10px;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px;}
 
-/* .video__wrapper {
-  position: relative;
-  width: 100%;
-  max-height: 600px;
-  overflow: hidden;
+.about__card:hover {
+  transform: scale(1.05);
 }
 
-.about__video {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
+/* Faded background effect */
+.about__card:hover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgb(0, 0, 0,0.8); 
+  z-index: 1;
 }
 
-.video__overlay-text {
+.hire-button {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  background-color: #ff7e01;
   color: white;
-  text-align: center;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  border-radius: 25px;
+  opacity: 0;
+  transition: opacity 0.3s;
   z-index: 2;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.video__overlay-text h1 {
-  font-size: 48px;
-  margin-bottom: 20px;
-}
-
-.video__overlay-text p {
-  font-size: 20px;
-  margin-top: 0;
-  max-width: 600px;
-} */
-
-.welcomeTour img {
-  height: 50%;
-  width: 40%;
-  /* object-fit: cover; */
-  border-radius: 50%;
-}
-.about-top{
-  padding: 30px 40px;
-}
-
-.about-top h1 {
-  font-size: 1.9rem;
-  font-weight: 600;
-  color: var(--heading-color);
-}
-
-.about-img img {
-  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45));
-  background-size: cover;
-  height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-/* .about-links li a{
-  text-decoration: none;
-  color: var(--text-color);
-  font-size: 1.1rem;
-} */
-
-.about-links{
-  /* margin-top: 10px; */
-  padding: 20px 0;
-  margin-left: -15px;
-
-}
-.about-links h6 span i{
-  color:  var(--secondary-color);
-  font-size: 1.1rem;
-}
-
-.about-search img{
-  height: 200px;
-  width: 200px;
-  border-radius: 50%;
-  transform: translateZ(50px) translateY(70px);
-}
-
-#second{
-  height: 300px;
-  width: 300px;
-  margin-top: -10px;
-  border-radius: 30%;
-  margin-left:50px;
-  padding: 20px 20px;
-  transform: translateZ(50px) translateY(70px);
-}
-
-.about-search2 img{
-  height: 110px;
-  width: 130px;
-  border-radius: 70%;
-  margin-top: -40px;
-  transform: translateZ(50px) translateY(70px); 
-}
-
-#third{
-  height: 100px;
-  width: 100px;
-  border-radius: 50%;
-  margin-left:120%;
-  margin-top: -40px;
-  transform: translateZ(50px) translateY(70px); 
-}
-
-.about-para p{
-  margin-top: 90px;
-  margin-left: 80px;
 }
 
 
+.about__card:hover .hire-button {
+  opacity: 1; 
+}
 
-
+body {
+  font-family: "Poppins", sans-serif !important;
+}
