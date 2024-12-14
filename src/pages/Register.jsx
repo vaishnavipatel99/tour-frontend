@@ -58,7 +58,8 @@ const Register = () => {
         icon: 'error',
         title: 'Invalid Email',
         text: 'Please enter a valid email address.',
-        didClose: () => emailRef.current.focus(), // Focus on the email field
+        didClose: () => emailRef.current.focus(), 
+        timer: 3000,
       });
       return false;
     }
@@ -68,7 +69,9 @@ const Register = () => {
         icon: 'error',
         title: 'Missing Password',
         text: 'Please enter a password.',
-        didClose: () => passwordRef.current.focus(), // Focus on the password field
+        didClose: () => passwordRef.current.focus(), 
+        timer: 3000,
+
       });
       return false;
     }
@@ -78,7 +81,9 @@ const Register = () => {
         icon: 'error',
         title: 'Weak Password',
         text: 'Password should be at least 6 characters long.',
-        didClose: () => passwordRef.current.focus(), // Focus on the password field
+        didClose: () => passwordRef.current.focus(), 
+        timer: 3000,
+
       });
       return false;
     }
@@ -109,6 +114,7 @@ const Register = () => {
           icon: 'error',
           title: 'Registration Failed',
           text: result.message,
+          timer: 3000,
         });
 
         return; // Make sure to stop further execution if there's an error
@@ -117,6 +123,7 @@ const Register = () => {
         icon: 'success',
         title: 'Registration Successful',
         text: 'Your account has been created successfully!',
+        timer: 3000,
       });
       dispatch({ type: 'REGISTER_SUCCESS' });
       navigate('/login');

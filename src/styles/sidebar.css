@@ -1,25 +1,71 @@
-/* sidebar.css */
+/* 
 .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 250px; /* adjust the width as needed */
-    background-color: #333; /* background color */
-    color: white;
-    padding-top: 60px; /* to give space for header */
-    z-index: 1000; /* make sure it's on top of other elements */
-  }
-  
-  .sidebar a {
-    padding: 15px;
-    text-align: center;
-    text-decoration: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 250px; 
+  background-color: #333; 
+  color: white;
+  padding-top: 60px;
+  z-index: 1000; 
+}
+
+.sidebar a {
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  color: white;
+}
+
+.sidebar a:hover {
+  background-color: #575757;
+} */
+
+
+.admin-sidebar {
+  position: relative;
+  z-index: 1000;
+}
+
+.side_bar {
+  background-color: #f1e6cd; 
+  color: white;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  height: 4rem;
+}
+
+.nav-link:hover {
+  background-color: #495057; 
+  text-decoration: none;
+}
+
+.sidebar hr {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+.sidebar.open {
+  display: block; /* Show sidebar when toggled open */
+}
+
+/* Sidebar for large screens */
+@media (min-width: 992px) {
+  .sidebar {
     display: block;
-    color: white;
   }
-  
-  .sidebar a:hover {
-    background-color: #575757;
-  }
-  
+}
+
+/* Toggler button */
+.btn-dark {
+  margin: 10px;
+  position: absolute;
+  top: 20px;
+  left: 10px;
+  z-index: 1100;
+}

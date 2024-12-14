@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import TourCard from '../../shared/TourCard'
-import tourData from '../../assets/data/tours'
 import { Col } from 'reactstrap'
 import useFetch from './../../hooks/useFetch'
 import {BASE_URL} from './../../utils/config'
@@ -14,10 +13,6 @@ useEffect(() => {
   }, []);
 
     const {data:featuredTours,loading,error} = useFetch(`${BASE_URL}/tours/search/getFeaturedTours`)
-
-    // const {data: featuredTours,loading,error} = useFetch(
-    //     `${BASE_URL}/tours/search/getFeaturedTours`
-    // );
     console.log('Error:', error);
     console.log('Data:', featuredTours);    
   return (

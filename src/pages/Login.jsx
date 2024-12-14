@@ -26,46 +26,49 @@ const Login = () => {
 
   const handleChange = e=>{
     setCredentials(prev=>({...prev, [e.target.id]:e.target.value}))
-};
+  };
 
-const validateForm = () => {
-  const { email, password } = credentials;
+  const validateForm = () => {
+    const { email, password } = credentials;
 
-  // Basic email validation regex
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Basic email validation regex
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  if (!email) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Missing Email',
-      text: 'Please enter an email address.',
-      didClose: () => emailRef.current.focus(), // Focus on the email field
-    });
-    return false;
-  }
+    if (!email) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Missing Email',
+        text: 'Please enter an email address.',
+        didClose: () => emailRef.current.focus(),
+        timer: 3000,
+      });
+      return false;
+    }
 
-  if (!emailRegex.test(email)) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Invalid Email',
-      text: 'Please enter a valid email address.',
-      didClose: () => emailRef.current.focus(), // Focus on the email field
-    });
-    return false;
-  }
+    if (!emailRegex.test(email)) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Invalid Email',
+        text: 'Please enter a valid email address.',
+        didClose: () => emailRef.current.focus(), 
+        timer: 3000, 
+      });
+      return false;
+    }
 
-  if (!password) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Missing Password',
-      text: 'Please enter a password.',
-      didClose: () => passwordRef.current.focus(), // Focus on the password field
-    });
-    return false;
-  }
+    if (!password) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Missing Password',
+        text: 'Please enter a password.',
+        didClose: () => passwordRef.current.focus(), 
+        timer: 3000, 
+      });
+      return false;
+    }
 
-  return true;
-};
+    return true;
+  };
 
   const handleClick = async e =>{
     e.preventDefault();
@@ -87,83 +90,75 @@ const validateForm = () => {
       });
 
       const result = await res.json();
-    //   if(!res.ok) alert(result.message);
+      
+      if (!res.ok) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Login Failed',
+          text: result.message,
+          timer: 3000, 
+        });
 
-    //   // console.log(result.data);
-    //   dispatch({type:'LOGIN_SUCCESS',payload:result.data})
-    //   navigate('/')
-    // } catch (err) {
-    //   dispatch({type:'LOGIN_FAILURE',payload:err.message})
-    //   // navigate('/register')
-
-    // }
-    if (!res.ok) {
-      // alert(result.message);
+        if (result.message === 'Failed to login' || result.message === 'Incorrect email or password') {
+          navigate('/register');
+        }
+        return;
+      } else {
+        Swal.fire({
+          icon: 'success',
+          title: 'Login Successful',
+          text: 'You have logged in successfully!',
+          timer: 3000, 
+        });
+      
+        dispatch({ type: 'LOGIN_SUCCESS', payload: result.data });
+        navigate('/');
+      }
+    } catch (err) {
       Swal.fire({
         icon: 'error',
-        title: 'Login Failed',
-        text: result.message,
+        title: 'Error',
+        text: err.message,
+        timer: 3000, // Auto-close after 3 seconds
       });
 
-      if (result.message === 'Failed to login' || result.message === 'Incorrect email or password') {
-        navigate('/register');
-      }
-      return;
-    } else {
-            // Show success message using SweetAlert
-            Swal.fire({
-              icon: 'success',
-              title: 'Login Successful',
-              text: 'You have logged in successfully!',
-            });
-      
-      dispatch({ type: 'LOGIN_SUCCESS', payload: result.data });
-      navigate('/');
+      dispatch({ type: 'LOGIN_FAILURE', payload: err.message });
     }
-  } catch (err) {
-          // Show error message using SweetAlert
-          Swal.fire({
-            icon: 'error',
-            title: 'Error',
-            text: err.message,
-          });
-    
-    dispatch({ type: 'LOGIN_FAILURE', payload: err.message });
-  }
   }
 
-  return <section>
-    <Container>
-      <Row>
-        <Col lg='8'className='m-auto'>
-          <div className="login__container d-flex justify-content-between">
-            <div className="login__img">
-              <img src={loginImg} alt="" />
-            </div> 
+  return (
+    <section>
+      <Container>
+        <Row>
+          <Col lg='8'className='m-auto'>
+            <div className="login__container d-flex justify-content-between">
+              <div className="login__img">
+                <img src={loginImg} alt="" />
+              </div> 
 
-            <div className="login__form">
-              <div className="user">
-                <img src={userIcon} alt="" />
-              </div>
-              <h2>Login</h2>
+              <div className="login__form">
+                <div className="user">
+                  <img src={userIcon} alt="" />
+                </div>
+                <h2>Login</h2>
 
-              <Form onSubmit={handleClick}>
-                <FormGroup>
-                  <input type="email" placeholder='Email'  id='email' onChange={handleChange} ref={emailRef}/>
-                </FormGroup>
-                <FormGroup>
-                  <input type="password" placeholder='Password'  id='password' onChange={handleChange} ref={passwordRef} />
-                </FormGroup>
-                <Button className='btn secondary__btn auth__btn' type='submit'>Login</Button>
-              </Form>
-              <p>Don't have an account? <Link to='/register'>Create</Link></p>
-            </div> 
-          </div>
-        </Col>
-      </Row>
-    </Container>
-  </section>
+                <Form onSubmit={handleClick}>
+                  <FormGroup>
+                    <input type="email" placeholder='Email'  id='email' onChange={handleChange} ref={emailRef}/>
+                  </FormGroup>
+                  <FormGroup>
+                    <input type="password" placeholder='Password'  id='password' onChange={handleChange} ref={passwordRef} />
+                  </FormGroup>
+                  <Button className='btn secondary__btn auth__btn' type='submit'>Login</Button>
+                </Form>
+                <p>Don't have an account? <Link to='/register'>Create</Link></p>
+              </div> 
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    </section>
+  );
 }
 
 export default Login;
-

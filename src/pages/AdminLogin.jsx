@@ -1,7 +1,6 @@
 import React, { useState, useContext } from 'react';
 import {Container,Row,Col,FormGroup,Button,Form} from 'reactstrap'
 import {jwtDecode} from 'jwt-decode';
-import axios from 'axios';
 import '../styles/login.css'
 import loginImg from '../assets/images/login.png'
 import userIcon from '../assets/images/user.png'

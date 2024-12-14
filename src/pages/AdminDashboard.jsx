@@ -18,11 +18,6 @@ const AdminDashboard = () => {
   return (
     <div>
       <h1>Admin Dashboard</h1>
-      {/* <ul>
-        {tours.map((tour) => (
-          <li key={tour._id}>{tour.title}</li>
-        ))}
-      </ul> */}
     </div>
   );
 };

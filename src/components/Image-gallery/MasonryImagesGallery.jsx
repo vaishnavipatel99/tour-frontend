@@ -8,9 +8,7 @@ const MasonryImagesGallery = () => {
     useEffect(() => {
         Aos.init({ duration: 2000 });
       }, []);
-    
-      const [hoveredIndex, setHoveredIndex] = useState(null); // State to track hovered image index
-    
+        
   return (
     <ResponsiveMasonry columnsCountBreakPoints={{350: 1, 768: 3, 992: 4}}>
         <Masonry gutter='1rem'>

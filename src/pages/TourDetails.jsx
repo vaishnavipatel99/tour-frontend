@@ -48,61 +48,6 @@ const TourDetails = () => {
       });
     };  
 
-  //submit request to the server
-  // const submitHandler = async (e)=>{
-  //   e.preventDefault();
-  //   const reviewText = reviewMsgRef.current.value;
-  //   try {
-
-  //     if(!user || user === undefined || user === null){
-  //       // alert('Please sign in')
-  //       Swal.fire({
-  //         icon: 'warning',
-  //         title: 'Please sign in first',
-  //         text: 'Redirecting to login page...',
-  //       });
-  //       navigate('/login');
-  //       return;  
-  //     }
-
-  //     if (!reviewText || !tourRating) {
-  //       showErrorAlert('Please complete all fields.');
-  //       return;
-  //     }  
-
-  //     const reviewObj = {
-  //       username:user?.username,
-  //       reviewText,
-  //       rating:tourRating
-  //     }
-  //     const res = await fetch(`${BASE_URL}/review/${id}`,{
-  //       method:'post',
-  //       headers:{
-  //         'content-type':'application/json'
-  //       },
-  //       credentials:'include',
-  //       body:JSON.stringify(reviewObj)
-  //     })
-
-  //     const result = await res.json()
-  //     if(!res.ok){
-  //       showErrorAlert(result.message);
-  //       return
-  //       //  alert(result.message);
-  //     } 
-  //           // Show success alert and clear inputs
-  //           showSuccessAlert(result.message);
-  //           reviewMsgRef.current.value = '';
-  //           setTourRating(null);
-      
-  //     // alert(result.message)
-  //   } catch (err) {
-  //     // alert(err.message);
-  //     showErrorAlert(err.message);
-
-  //   }
-  // };
-
   const submitHandler = async (e) => {
     e.preventDefault();
     const reviewText = reviewMsgRef.current.value;
@@ -190,8 +135,8 @@ const TourDetails = () => {
                 </div>
                 <div className="tour_extra-details">
                   <span><i class="ri-map-pin-2-line"></i>{city}</span>
-                  <span><i class="ri-money-dollar-circle-line"></i>${price}/per person</span>
-                  <span><i class="ri-map-pin-time-line"></i>${distance} k/m</span>
+                  <span><i class="ri-money-dollar-circle-line"></i>{price}/per person</span>
+                  <span><i class="ri-map-pin-time-line"></i>{distance} k/m</span>
                   <span><i class="ri-group-line"></i>{maxGroupSize} people </span>
                 </div>
                 <h5>Description</h5>

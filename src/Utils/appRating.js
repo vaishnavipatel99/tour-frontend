@@ -14,6 +14,3 @@ const calculateAvgRating = reviews =>{
 }
 
 export default calculateAvgRating;
-
-
-  
