@@ -59,48 +59,6 @@ const Tours = () => {
                   <TourCard tour={tour} />
                 </Col>
               ))}
-
-              {/* Pagination Section (Commented Out) */}
-              {/* <Col lg='12'>
-                <div className="pagination-outer">
-                  <ul className="pagination d-flex align-items-center justify-content-center mt-4 gap-3">
-                    Previous Page Button
-                    <li>
-                      <a
-                        className="page-link"
-                        onClick={() => setCurrentPage(currentPage > 1 ? currentPage - 1 : 1)}
-                        style={{ cursor: 'pointer' }}
-                      >
-                        &laquo;
-                      </a>
-                    </li>
-
-                    Page Numbers
-                    {[...Array(totalPages).keys()].map((number) => (
-                      <li key={number}>
-                        <a
-                          className={`page-link ${currentPage === number + 1 ? "active" : ""}`}
-                          onClick={() => setCurrentPage(number + 1)}
-                          style={{ cursor: 'pointer' }}
-                        >
-                          {number + 1}
-                        </a>
-                      </li>
-                    ))}
-
-                    Next Page Button
-                    <li>
-                      <a
-                        className="page-link"
-                        onClick={() => setCurrentPage(currentPage < totalPages ? currentPage + 1 : totalPages)}
-                        style={{ cursor: 'pointer' }}
-                      >
-                        &raquo;
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </Col> */}
               {/* End of Pagination Section */}
             </Row>
           )}

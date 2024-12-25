@@ -79,64 +79,6 @@ const Booking = ({tour,avgRating}) => {
     const serviceFee = 10
     const totalAmount = Number(price) * Number(booking.guestSize) + Number(serviceFee);
 
-    //send data to the server
-    // const handleClick = async e=>{
-    //     e.preventDefault();
-
-    //     console.log(booking);
-        
-    //     try {
-    //         if(!user || user === undefined || user === null){
-    //             if (!user) {
-    //                 return Swal.fire({
-    //                   icon: 'warning',
-    //                   title: 'Not Signed In',
-    //                   text: 'Please sign in to book your tour.',
-    //                 });
-    //               }
-              
-    //               if (!validateForm()) {
-    //                 return; // Stop further execution if validation fails
-    //               }
-    //         }
-    //         const token = localStorage.getItem('auth_token'); 
-    //         const res = await fetch(`${BASE_URL}/booking`,{
-    //             method:'post',
-    //             headers:{
-    //                 'content-type':'application/json',
-    //                 Authorization: `Bearer ${token}`
-    //             },
-    //             credentials:'include',
-    //             body:JSON.stringify(booking)
-    //         })
-
-    //         const result = await res.json()
-
-    //         if(!res.ok){
-    //             Swal.fire({
-    //                 icon: 'error',
-    //                 title: 'Booking Failed',
-    //                 text: result.message,
-    //               });
-                  
-    //               return; // Stop further execution if there's an error
-    //             }
-    //               // Show success message using SweetAlert
-    //   Swal.fire({
-    //     icon: 'success',
-    //     title: 'Booking Successful',
-    //     text: 'Your booking has been confirmed!',
-    //   });
-    //         navigate("/thank-you");     
-    //     } catch (err) {
-    //         Swal.fire({
-    //             icon: 'error',
-    //             title: 'Error',
-    //             text: err.message,
-    //           });
-    //           navigate("/login");     
-    //         }
-    // }
     const handleClick = async e => {
       e.preventDefault();
   

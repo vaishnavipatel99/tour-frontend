@@ -20,7 +20,7 @@
     "maxGroupSize": 15,
     "desc": "An iconic symbol of Mumbai, the Gateway of India is a grand arch overlooking the Arabian Sea.",
     "reviews": [],
-    "photo": "/tour-images/2.jpg",
+    "photo": "/tour-images/2.jpeg",
     "featured": true
   },
   {
@@ -32,7 +32,7 @@
     "maxGroupSize": 25,
     "desc": "A majestic fort with a blend of Hindu and Mughal architecture, located in the pink city of Jaipur.",
     "reviews": [],
-    "photo": "/tour-images/3.jpg",
+    "photo": "/tour-images/3.jpeg",
     "featured": true
   },
   {
@@ -56,7 +56,7 @@
     "maxGroupSize": 50,
     "desc": "The holiest gurdwara of Sikhism, the Golden Temple is known for its golden dome and serene surroundings.",
     "reviews": [],
-    "photo": "/tour-images/5.jpg",
+    "photo": "/tour-images/5.png",
     "featured": true
   },
   {
@@ -68,7 +68,7 @@
     "maxGroupSize": 20,
     "desc": "A magnificent royal residence in Mysore, known for its grand architecture and intricate interiors.",
     "reviews": [],
-    "photo": "/tour-images/6.jpg",
+    "photo": "/tour-images/6.png",
     "featured": true
   },
   {
